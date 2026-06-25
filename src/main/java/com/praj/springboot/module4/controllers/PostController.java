@@ -28,4 +28,9 @@ public class PostController {
     public PostDTO createPost(@RequestBody PostDTO postData){
         return postService.createPost(postData);
     }
+
+    @PutMapping("/{postId}")
+    public PostDTO updatePost(@RequestBody PostDTO inputPost, @PathVariable Long postId){
+        return postService.updatePost(inputPost, postId);
+    }
 }
