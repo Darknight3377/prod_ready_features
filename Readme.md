@@ -7,3 +7,18 @@ Auditing
 - RestClient
   - a sync HTTP client that offers a modern, fluent API, offers an abstraction over HTTP libraries that allows for convenient conversion from a Java object to an HTTP request, and creation of objects from an HTTP response
   - 4xx errors means client related error, 5xx means some server related errors, onStatus we can track these errors
+- Actuators
+  - out of the bix endpoints that expose application information, metrics, health checks & more
+  - gives insight about app behaviour & performance in dev & prod environments
+  - Actuator endpoints
+    - beans: return list of beans configured in our app
+    - env: provides info about the Spring env properties
+    - health: shows application health
+    - info: displays app info, we can configure in app properties
+    - mappings: Displays the list of all @RequestMapping paths
+    - threaddump: provides the thread dump of the app
+    - any many more...
+- Springdoc OpenAPI
+  - A library that simplifies integration of Swagger UI and OpenAPI# into spring boot apps, allowing us to automatically generate api docs from our spring mvc endpoints
+  - api endpoints can be accessed through http://localhost:9000/v3/api-docs
+  - ui can be accessed by http://localhost:9000/swagger-ui/index.html

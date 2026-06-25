@@ -24,7 +24,8 @@ import java.time.LocalDateTime;
 @Audited
 public class PostEntity extends AuditableEntity{
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "post_seq")
+    @SequenceGenerator(name = "post_seq", sequenceName = "post_sequence", allocationSize = 1)
     private Long id;
 
     private String title;
