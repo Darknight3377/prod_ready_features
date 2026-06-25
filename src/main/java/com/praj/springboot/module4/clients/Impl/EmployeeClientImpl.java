@@ -4,6 +4,8 @@ import com.praj.springboot.module4.advice.APIResponse;
 import com.praj.springboot.module4.clients.EmployeeClient;
 import com.praj.springboot.module4.dto.EmployeeDTO;
 import lombok.RequiredArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
@@ -17,17 +19,28 @@ import java.util.List;
 public class EmployeeClientImpl implements EmployeeClient {
 
     private final RestClient restClient;
+    Logger log = LoggerFactory.getLogger(EmployeeClientImpl.class);
 
     @Override
     public List<EmployeeDTO> getAllEmployees() {
+        log.info("Trying to retrieve employees");
+//        log.error("error log");
+//        log.warn("warning log");
+//        log.info("info log");
+//
+//        //these won't show by default, to show we need to specify in application.propertes
+//        log.debug("debug log");
+//        log.trace("trace log");
         try {
             APIResponse<List<EmployeeDTO>> employees= restClient.get()
                     .uri("employees")
                     .retrieve()
                     .body(new ParameterizedTypeReference<>() {
                     });
+            log.info("Successfully retrieved employees data : {}, {}", employees.getData(), "hello"); //multiple params to logs
             return employees.getData();
         } catch (Exception e) {
+            log.error("Exception occured",e);
             throw new RuntimeException(e);
         }
     }
@@ -54,7 +67,7 @@ public class EmployeeClientImpl implements EmployeeClient {
                     .body(employeeDTO)
                     .retrieve()
                     .onStatus(HttpStatusCode::is4xxClientError, (req, res) ->{
-                        System.out.println(new String("Error occured"+ res.getBody().readAllBytes()));
+                        log.error(new String("Error occured"+ res.getBody().readAllBytes()));
                     })
                     .toEntity(new ParameterizedTypeReference<>() {
                     });
